@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JuZ Masterplan — Beatbox Coaching Deutschlandweit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1117;
+  --sidebar-bg: #080b10;
+  --content-bg: #f7f8fc;
+  --card-bg: #ffffff;
+  --accent: #00d48a;
+  --accent-dim: #00a36a;
+  --amber: #f5a623;
+  --amber-bg: #fff8ec;
+  --red: #e84855;
+  --red-bg: #fff0f1;
+  --blue: #3b82f6;
+  --blue-bg: #eff6ff;
+  --text-dark: #0e1117;
+  --text-mid: #4b5563;
+  --text-light: #9ca3af;
+  --border: #e5e7eb;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --display: 'Syne', sans-serif;
+  --sidebar-w: 260px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--content-bg); color: var(--text-dark); display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--sidebar-bg);
+  display: flex; flex-direction: column;
+  overflow-y: auto; z-index: 100;
+  border-right: 1px solid #1a2030;
+}
+.sidebar-logo {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid #1a2030;
+}
+.sidebar-logo .logo-label {
+  font-family: var(--mono); font-size: 9px;
+  color: #4b5563; letter-spacing: .15em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.sidebar-logo .logo-title {
+  font-family: var(--display); font-size: 15px;
+  font-weight: 800; color: #ffffff; line-height: 1.2;
+}
+.sidebar-logo .logo-sub {
+  font-size: 11px; color: var(--accent);
+  margin-top: 4px; font-family: var(--mono);
+}
+.nav-section {
+  padding: 16px 0 4px;
+}
+.nav-section-label {
+  font-family: var(--mono); font-size: 9px;
+  color: #374151; letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 0 20px; margin-bottom: 4px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px; text-decoration: none;
+  font-size: 13px; color: #6b7280;
+  transition: all .15s; cursor: pointer;
+  border-left: 2px solid transparent;
+  font-weight: 400;
+}
+.nav-item:hover { color: #e5e7eb; background: #0f1521; }
+.nav-item.active { color: var(--accent); border-left-color: var(--accent); background: #0a1a12; }
+.nav-item .nav-num {
+  font-family: var(--mono); font-size: 9px;
+  color: #374151; min-width: 18px;
+}
+.nav-item.active .nav-num { color: var(--accent-dim); }
+
+.sidebar-stats {
+  margin-top: auto;
+  padding: 16px 20px;
+  border-top: 1px solid #1a2030;
+}
+.sidebar-stat {
+  margin-bottom: 10px;
+}
+.sidebar-stat .s-label { font-size: 10px; color: #4b5563; font-family: var(--mono); }
+.sidebar-stat .s-val { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--accent); margin-top: 1px; }
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1; min-height: 100vh;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--bg); color: white;
+  padding: 14px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #1a2030;
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-title { font-family: var(--display); font-size: 13px; font-weight: 600; color: #9ca3af; }
+.topbar-badge {
+  font-family: var(--mono); font-size: 10px;
+  background: #0a1a12; color: var(--accent);
+  padding: 4px 10px; border-radius: 20px;
+  border: 1px solid #1a3a22;
+}
+
+/* ── SECTIONS ── */
+.section { padding: 48px 40px; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-tag {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--accent); letter-spacing: .12em;
+  text-transform: uppercase; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-tag::after {
+  content: ''; flex: 0 0 40px; height: 1px;
+  background: var(--accent); opacity: .4;
+}
+.section-title {
+  font-family: var(--display); font-size: 28px;
+  font-weight: 800; line-height: 1.15;
+  color: var(--text-dark); margin-bottom: 8px;
+}
+.section-sub {
+  font-size: 15px; color: var(--text-mid);
+  line-height: 1.6; max-width: 680px;
+  margin-bottom: 32px;
+}
+
+/* ── HERO SECTION ── */
+.hero-section {
+  background: var(--bg);
+  padding: 56px 40px 48px;
+  border-bottom: none;
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--accent); letter-spacing: .15em;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.hero-title {
+  font-family: var(--display); font-size: 44px;
+  font-weight: 800; color: #ffffff;
+  line-height: 1.1; margin-bottom: 16px;
+  max-width: 700px;
+}
+.hero-title span { color: var(--accent); }
+.hero-sub {
+  font-size: 16px; color: #6b7280;
+  line-height: 1.7; max-width: 600px;
+  margin-bottom: 36px;
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px; max-width: 720px;
+}
+.hero-metric {
+  background: #0f1521;
+  border: 1px solid #1a2030;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.hero-metric .hm-val {
+  font-family: var(--mono); font-size: 26px;
+  font-weight: 600; color: var(--accent);
+  line-height: 1;
+}
+.hero-metric .hm-val.amber { color: var(--amber); }
+.hero-metric .hm-label {
+  font-size: 11px; color: #4b5563;
+  margin-top: 5px; line-height: 1.4;
+}
+
+/* ── REVENUE CALCULATOR ── */
+.calc-box {
+  background: var(--bg);
+  border: 1px solid #1a2030;
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin: 32px 0;
+}
+.calc-box .calc-title {
+  font-family: var(--display); font-size: 14px;
+  font-weight: 700; color: white;
+  margin-bottom: 20px;
+}
+.calc-slider-row {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 12px;
+}
+.calc-slider-row label {
+  font-size: 12px; color: #6b7280;
+  min-width: 100px; font-family: var(--mono);
+}
+.calc-slider-row input[type=range] {
+  flex: 1; accent-color: var(--accent);
+  height: 4px; cursor: pointer;
+}
+.calc-slider-row .val {
+  font-family: var(--mono); font-size: 14px;
+  font-weight: 600; color: var(--accent);
+  min-width: 70px; text-align: right;
+}
+.calc-result {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 24px;
+  border-top: 1px solid #1a2030;
+  padding-top: 20px;
+}
+.calc-r-item .cr-label {
+  font-size: 11px; color: #4b5563;
+  font-family: var(--mono); margin-bottom: 4px;
+}
+.calc-r-item .cr-val {
+  font-family: var(--mono); font-size: 22px;
+  font-weight: 700; color: white;
+}
+.calc-r-item .cr-val.g { color: var(--accent); }
+.calc-r-item .cr-val.a { color: var(--amber); }
+
+/* ── STEP CARDS ── */
+.steps-grid { display: flex; flex-direction: column; gap: 0; }
+.step-card {
+  display: flex; gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  margin-bottom: 12px;
+  background: var(--card-bg);
+  transition: box-shadow .15s;
+}
+.step-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+.step-num-col {
+  background: var(--bg);
+  padding: 20px 18px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-start;
+  min-width: 64px;
+  border-right: 1px solid #1a2030;
+}
+.step-num-col .sn {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--accent); font-weight: 600;
+}
+.step-num-col .sn-icon {
+  font-size: 18px; margin-top: 8px;
+}
+.step-body { padding: 20px 24px; flex: 1; }
+.step-title {
+  font-family: var(--display); font-size: 15px;
+  font-weight: 700; margin-bottom: 6px;
+  color: var(--text-dark);
+}
+.step-desc {
+  font-size: 13.5px; color: var(--text-mid);
+  line-height: 1.65;
+}
+.step-meta {
+  display: flex; gap: 8px; margin-top: 10px;
+  flex-wrap: wrap;
+}
+.badge {
+  font-family: var(--mono); font-size: 10px;
+  padding: 3px 8px; border-radius: 4px;
+  font-weight: 600;
+}
+.badge-g { background: #d1fae5; color: #065f46; }
+.badge-a { background: #fef3c7; color: #92400e; }
+.badge-r { background: #fee2e2; color: #991b1b; }
+.badge-b { background: #dbeafe; color: #1e40af; }
+.badge-p { background: #ede9fe; color: #5b21b6; }
+
+/* ── TEMPLATE BOXES ── */
+.template-box {
+  background: #f8faff;
+  border: 1px solid #d1d5db;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 16px 0;
+  position: relative;
+}
+.template-box.amber-t { border-left-color: var(--amber); }
+.template-box.red-t { border-left-color: var(--red); }
+.template-box.blue-t { border-left-color: var(--blue); }
+.template-label {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 10px;
+  font-weight: 600;
+}
+.template-box.amber-t .template-label { color: var(--amber); }
+.template-box.red-t .template-label { color: var(--red); }
+.template-box.blue-t .template-label { color: var(--blue); }
+.template-text {
+  font-family: var(--mono); font-size: 12.5px;
+  line-height: 1.75; color: #1f2937;
+  white-space: pre-wrap;
+}
+.copy-btn {
+  position: absolute; top: 12px; right: 12px;
+  font-family: var(--mono); font-size: 10px;
+  background: var(--bg); color: var(--accent);
+  border: 1px solid #1a2030; border-radius: 4px;
+  padding: 4px 10px; cursor: pointer;
+  transition: all .15s;
+}
+.copy-btn:hover { background: #0a1a12; }
+.copy-btn.copied { color: #10b981; border-color: #10b981; }
+
+/* ── INFO BOXES ── */
+.info-box {
+  border-radius: 8px; padding: 16px 20px;
+  margin: 16px 0; display: flex;
+  gap: 14px; align-items: flex-start;
+}
+.info-box.green { background: #f0fdf4; border: 1px solid #a7f3d0; }
+.info-box.amber { background: var(--amber-bg); border: 1px solid #fde68a; }
+.info-box.red { background: var(--red-bg); border: 1px solid #fca5a5; }
+.info-box.blue { background: var(--blue-bg); border: 1px solid #bfdbfe; }
+.info-box .ib-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.info-box .ib-body {}
+.info-box .ib-title {
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 4px;
+}
+.info-box.green .ib-title { color: #065f46; }
+.info-box.amber .ib-title { color: #92400e; }
+.info-box.red .ib-title { color: #991b1b; }
+.info-box.blue .ib-title { color: #1e40af; }
+.info-box .ib-text { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+/* ── OBJECTION CARDS ── */
+.objection-grid { display: flex; flex-direction: column; gap: 12px; }
+.obj-card {
+  border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  background: var(--card-bg);
+}
+.obj-header {
+  background: #fef2f2; padding: 12px 20px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; user-select: none;
+  border-bottom: 1px solid #fecaca;
+}
+.obj-header .obj-q {
+  font-size: 13.5px; font-weight: 600;
+  color: #991b1b; flex: 1;
+}
+.obj-header .obj-toggle {
+  font-family: var(--mono); font-size: 12px;
+  color: #9ca3af; transition: transform .2s;
+}
+.obj-header.open .obj-toggle { transform: rotate(180deg); }
+.obj-answer {
+  padding: 16px 20px;
+  display: none;
+}
+.obj-answer.show { display: block; }
+.obj-answer .oa-label {
+  font-family: var(--mono); font-size: 10px;
+  color: #065f46; letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.obj-answer .oa-text {
+  font-size: 13.5px; color: var(--text-mid);
+  line-height: 1.65; margin-bottom: 10px;
+}
+.obj-answer .oa-script {
+  font-family: var(--mono); font-size: 12px;
+  background: #f0fdf4; border: 1px solid #a7f3d0;
+  border-radius: 6px; padding: 12px 14px;
+  color: #064e3b; line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ── DATA TABLE ── */
+.data-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px; margin: 16px 0;
+}
+.data-table th {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  padding: 10px 14px; text-align: left;
+  border-bottom: 2px solid var(--border);
+  background: #f9fafb;
+}
+.data-table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border);
+  color: var(--text-mid); vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: #f9fafb; }
+.data-table td strong { color: var(--text-dark); }
+
+/* ── ROUTINE BOX ── */
+.routine-day {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0;
+  margin-bottom: 8px;
+}
+.routine-time {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--accent); padding: 14px 0;
+  border-right: 2px solid #e5e7eb;
+  padding-right: 16px; text-align: right;
+}
+.routine-content {
+  padding: 10px 0 10px 20px;
+}
+.routine-content .rt {
+  font-size: 13.5px; font-weight: 600;
+  color: var(--text-dark); margin-bottom: 3px;
+}
+.routine-content .rd {
+  font-size: 12.5px; color: var(--text-mid);
+  line-height: 1.6;
+}
+
+/* ── BOOTCAMP PHASES ── */
+.bootcamp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px; margin: 20px 0;
+}
+.bc-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+.bc-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.bc-num {
+  font-family: var(--mono); font-size: 10px;
+  color: white; padding: 2px 8px;
+  border-radius: 4px; display: inline-block;
+  margin-bottom: 6px;
+}
+.bc-1 .bc-num { background: #374151; }
+.bc-2 .bc-num { background: #059669; }
+.bc-3 .bc-num { background: #d97706; }
+.bc-4 .bc-num { background: #7c3aed; }
+.bc-title {
+  font-family: var(--display); font-size: 15px;
+  font-weight: 700; color: var(--text-dark);
+}
+.bc-sub { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+.bc-body { padding: 16px 18px; }
+.bc-item {
+  display: flex; gap: 10px;
+  margin-bottom: 10px; align-items: flex-start;
+}
+.bc-item:last-child { margin-bottom: 0; }
+.bc-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%; flex-shrink: 0;
+  margin-top: 6px;
+}
+.bc-1 .bc-dot { background: #9ca3af; }
+.bc-2 .bc-dot { background: #059669; }
+.bc-3 .bc-dot { background: #d97706; }
+.bc-4 .bc-dot { background: #7c3aed; }
+.bc-item-text {
+  font-size: 12.5px; color: var(--text-mid);
+  line-height: 1.6;
+}
+.bc-item-text strong { color: var(--text-dark); }
+
+/* ── SOURCES GRID ── */
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin: 20px 0;
+}
+.source-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--card-bg);
+}
+.source-card .sc-icon { font-size: 20px; margin-bottom: 8px; }
+.source-card .sc-name {
+  font-family: var(--display); font-size: 13px;
+  font-weight: 700; color: var(--text-dark);
+  margin-bottom: 4px;
+}
+.source-card .sc-url {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--accent); margin-bottom: 8px;
+  word-break: break-all;
+}
+.source-card .sc-tip {
+  font-size: 12px; color: var(--text-mid);
+  line-height: 1.5;
+}
+.source-card .sc-count {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--amber); margin-top: 6px;
+}
+
+/* ── LEGAL GRID ── */
+.legal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px; margin: 20px 0;
+}
+.legal-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: var(--card-bg);
+}
+.legal-card .lc-badge {
+  font-family: var(--mono); font-size: 9px;
+  padding: 3px 8px; border-radius: 4px;
+  margin-bottom: 8px; display: inline-block;
+  font-weight: 600;
+}
+.legal-card .lc-title {
+  font-size: 14px; font-weight: 600;
+  color: var(--text-dark); margin-bottom: 8px;
+}
+.legal-card .lc-text {
+  font-size: 12.5px; color: var(--text-mid);
+  line-height: 1.65;
+}
+
+/* ── TOOLS TABLE ── */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin: 20px 0;
+}
+.tool-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--card-bg);
+  display: flex; flex-direction: column;
+}
+.tool-card .tc-name {
+  font-family: var(--display); font-size: 14px;
+  font-weight: 700; color: var(--text-dark);
+  margin-bottom: 4px;
+}
+.tool-card .tc-price {
+  font-family: var(--mono); font-size: 13px;
+  font-weight: 600; margin-bottom: 8px;
+}
+.tool-card .tc-price.free { color: #059669; }
+.tool-card .tc-price.paid { color: var(--amber); }
+.tool-card .tc-use {
+  font-size: 12px; color: var(--text-mid);
+  line-height: 1.5; flex: 1;
+}
+.tool-card .tc-link {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--accent); margin-top: 8px;
+  text-decoration: none;
+}
+
+/* ── PROGRESS TRACKER ── */
+.tracker-section {
+  background: var(--bg);
+  padding: 48px 40px;
+  border-bottom: none;
+}
+.tracker-title {
+  font-family: var(--display); font-size: 20px;
+  font-weight: 800; color: white; margin-bottom: 20px;
+}
+.tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.tracker-item {
+  background: #0f1521;
+  border: 1px solid #1a2030;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.tracker-item .ti-phase {
+  font-family: var(--mono); font-size: 9px;
+  color: #374151; text-transform: uppercase;
+  letter-spacing: .1em; margin-bottom: 6px;
+}
+.tracker-item .ti-juz {
+  font-family: var(--mono); font-size: 16px;
+  font-weight: 700; color: white;
+}
+.tracker-item .ti-rev {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--accent); margin-top: 2px;
+}
+.tracker-item .ti-time {
+  font-size: 11px; color: #4b5563; margin-top: 6px;
+}
+
+/* ── PHONE SCRIPT ── */
+.phone-script {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.phone-line {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.phone-line:last-child { border-bottom: none; }
+.phone-who {
+  font-family: var(--mono); font-size: 10px;
+  font-weight: 600; padding: 12px 14px;
+  min-width: 80px; border-right: 1px solid var(--border);
+  display: flex; align-items: center;
+}
+.phone-who.me { color: var(--accent); background: #f0fdf4; }
+.phone-who.they { color: #6b7280; background: #f9fafb; }
+.phone-text {
+  font-size: 13px; color: var(--text-mid);
+  padding: 12px 16px; line-height: 1.6; flex: 1;
+}
+.phone-text em { color: var(--text-dark); font-style: italic; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; margin: 16px 0; }
+.checklist li {
+  display: flex; align-items: flex-start;
+  gap: 10px; padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px; color: var(--text-mid);
+  line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before {
+  content: '○'; font-family: var(--mono);
+  color: var(--accent); flex-shrink: 0;
+  font-size: 14px; margin-top: -1px;
+}
+.checklist li strong { color: var(--text-dark); }
+
+/* ── TWO COL ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* ── SECTION BG VARIANTS ── */
+.section.dark-bg {
+  background: var(--bg);
+}
+.section.dark-bg .section-title { color: white; }
+.section.dark-bg .section-sub { color: #6b7280; }
+.section.dark-bg .section-tag { color: var(--accent); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .bootcamp-grid { grid-template-columns: 1fr; }
+  .sources-grid { grid-template-columns: repeat(2, 1fr); }
+  .legal-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: repeat(2, 1fr); }
+  .tracker-grid { grid-template-columns: repeat(3, 1fr); }
+  .two-col { grid-template-columns: 1fr; }
+  .section { padding: 36px 20px; }
+  .hero-section { padding: 40px 20px; }
+}
+
+/* ── SCROLLBAR ── */
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: #1a2030; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Betriebshandbuch</div>
+    <div class="logo-title">JuZ Masterplan<br>Beatbox Academy</div>
+    <div class="logo-sub">40 € / Monat / JuZ</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Start</div>
+    <a class="nav-item active" href="#dashboard" onclick="setActive(this)">
+      <span class="nav-num">00</span> Dashboard & Kalkulator
+    </a>
+    <a class="nav-item" href="#routine" onclick="setActive(this)">
+      <span class="nav-num">01</span> Tägliche 1-JuZ Routine
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Akquise</div>
+    <a class="nav-item" href="#recherche" onclick="setActive(this)">
+      <span class="nav-num">02</span> JuZes finden & recherchieren
+    </a>
+    <a class="nav-item" href="#erstkontakt" onclick="setActive(this)">
+      <span class="nav-num">03</span> Erstkontakt (Email / Tel / WA)
+    </a>
+    <a class="nav-item" href="#einwaende" onclick="setActive(this)">
+      <span class="nav-num">04</span> Einwand-Killer (alle)
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Bootcamps</div>
+    <a class="nav-item" href="#bootcamps" onclick="setActive(this)">
+      <span class="nav-num">05</span> Bootcamp 1–4 (Schritt für Schritt)
+    </a>
+    <a class="nav-item" href="#abopitch" onclick="setActive(this)">
+      <span class="nav-num">06</span> Das Abo-Gespräch (40 €)
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Nach dem Abo</div>
+    <a class="nav-item" href="#retention" onclick="setActive(this)">
+      <span class="nav-num">07</span> Retention & Bindung
+    </a>
+    <a class="nav-item" href="#liveshow" onclick="setActive(this)">
+      <span class="nav-num">08</span> Wöchentliche Live-Show
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Vorlagen</div>
+    <a class="nav-item" href="#vorlagen" onclick="setActive(this)">
+      <span class="nav-num">09</span> Alle Vorlagen-Texte
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Organisatorisch</div>
+    <a class="nav-item" href="#recht" onclick="setActive(this)">
+      <span class="nav-num">10</span> Recht, DSGVO & Steuern
+    </a>
+    <a class="nav-item" href="#tools" onclick="setActive(this)">
+      <span class="nav-num">11</span> Tools & Kosten (komplett)
+    </a>
+    <a class="nav-item" href="#bundeslaender" onclick="setActive(this)">
+      <span class="nav-num">12</span> Bundesländer & Verzeichnisse
+    </a>
+  </div>
+
+  <div class="sidebar-stats">
+    <div class="sidebar-stat">
+      <div class="s-label">JuZes in DE (ca.)</div>
+      <div class="s-val">~7.000</div>
+    </div>
+    <div class="sidebar-stat">
+      <div class="s-label">Max. Monatsumsatz</div>
+      <div class="s-val">280.000 €</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main class="main">
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-title">Global Beatbox Academy — JuZ Masterplan</div>
+  <div class="topbar-badge">40 € / Monat / JuZ · Stand 2025</div>
+</div>
+
+<!-- ═══ 00 DASHBOARD ═══ -->
+<section class="hero-section" id="dashboard">
+  <div class="hero-eyebrow">00 · Dashboard</div>
+  <div class="hero-title">Jeden Tag<br>ein neues <span>Jugendzentrum</span>.</div>
+  <div class="hero-sub">
+    Deutschland hat ~7.000 Jugendzentren. Dein Ziel: So viele wie möglich mit 40 €/Monat ins Abo zu bringen. Dieses Handbuch erklärt jeden Schritt — idiotensicher, täglich anwendbar.
+  </div>
+  <div class="hero-metrics">
+    <div class="hero-metric">
+      <div class="hm-val">40 €</div>
+      <div class="hm-label">pro JuZ / Monat</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hm-val">~7.000</div>
+      <div class="hm-label">JuZes in Deutschland</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hm-val amber">280 T €</div>
+      <div class="hm-label">maximales MRR</div>
+    </div>
+    <div class="hero-metric">
+      <div class="hm-val">4 h</div>
+      <div class="hm-label">Aufwand / Woche</div>
+    </div>
+  </div>
+
+  <div class="calc-box">
+    <div class="calc-title">Revenue-Kalkulator — zieh die Schieberegler</div>
+    <div class="calc-slider-row">
+      <label>Aktive JuZes</label>
+      <input type="range" id="sl-juz" min="1" max="500" value="25" oninput="calcRevenue()">
+      <span class="val" id="out-juz">25</span>
+    </div>
+    <div class="calc-slider-row">
+      <label>Preis / JuZ</label>
+      <input type="range" id="sl-price" min="30" max="80" value="40" step="5" oninput="calcRevenue()">
+      <span class="val" id="out-price">40 €</span>
+    </div>
+    <div class="calc-slider-row">
+      <label>Kosten / Monat</label>
+      <input type="range" id="sl-costs" min="0" max="500" value="130" step="10" oninput="calcRevenue()">
+      <span class="val" id="out-costs">130 €</span>
+    </div>
+    <div class="calc-result">
+      <div class="calc-r-item">
+        <div class="cr-label">Brutto MRR</div>
+        <div class="cr-val g" id="out-mrr">1.000 €</div>
+      </div>
+      <div class="calc-r-item">
+        <div class="cr-label">Netto MRR</div>
+        <div class="cr-val a" id="out-net">870 €</div>
+      </div>
+      <div class="calc-r-item">
+        <div class="cr-label">Jahresumsatz</div>
+        <div class="cr-val" id="out-year">12.000 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 01 TÄGLICHE ROUTINE ═══ -->
+<section class="section" id="routine">
+  <div class="section-tag">01 · Tägliche Routine</div>
+  <div class="section-title">1 JuZ pro Tag — so geht's genau</div>
+  <div class="section-sub">Das ist kein Wunsch, das ist eine Arbeitsroutine. Jeden Tag 1 Stunde investieren = 1 neuer Kontakt, 1 Schritt näher. Diese Routine funktioniert egal ob du Werkstudent bist oder reist.</div>
+
+  <div class="info-box green">
+    <div class="ib-icon">💡</div>
+    <div class="ib-body">
+      <div class="ib-title">Das Gesetz der großen Zahl</div>
+      <div class="ib-text">Wenn du jeden Tag 1 JuZ kontaktierst: Von 30 kontaktierten JuZes sagen ca. 10 "Ja zum Gratis-Bootcamp". Von 10 Bootcamps werden ca. 6–7 zu zahlenden Abonnenten. Das ist eine Conversion von ~25 %. Bedeutet: Du brauchst im Schnitt 4 Kontakte für 1 zahlendes JuZ.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 16px; color: var(--text-dark);">Tagesroutine (ca. 50–60 Minuten)</h3>
+
+  <div style="border-left: 2px solid var(--border); padding-left: 24px; margin-left: 40px;">
+    <div class="routine-day">
+      <div class="routine-time">08:30</div>
+      <div class="routine-content">
+        <div class="rt">🔎 Recherche (15 Min)</div>
+        <div class="rd">Google Maps öffnen, Suchbegriff "Jugendzentrum [Stadtname]" eingeben. 1 JuZ auswählen, die du heute kontaktierst. Website + Instagram prüfen: Name der Kontaktperson, Email-Adresse, Telefonnummer notieren. In deine Tracker-Tabelle eintragen (sieh Abschnitt 12).</div>
+      </div>
+    </div>
+    <div class="routine-day">
+      <div class="routine-time">08:45</div>
+      <div class="routine-content">
+        <div class="rt">✉️ Erstkontakt senden (10 Min)</div>
+        <div class="rd">Email-Vorlage aus Abschnitt 03 kopieren, Namen und Ort anpassen, senden. Direkt danach: Instagram/Facebook der Einrichtung besuchen und einen echten Kommentar unter ihrem letzten Post hinterlassen (kein Spam — etwas Echtes). Das fällt auf, wenn sie später deine Email sehen.</div>
+      </div>
+    </div>
+    <div class="routine-day">
+      <div class="routine-time">08:55</div>
+      <div class="routine-content">
+        <div class="rt">📋 Tracking aktualisieren (5 Min)</div>
+        <div class="rd">Datum, Name des JuZ, Status (Kontaktiert), Kanal (Email/Tel) in deine Tabelle eintragen. Erinnerung setzen: In 3 Tagen Follow-Up senden, falls keine Antwort.</div>
+      </div>
+    </div>
+    <div class="routine-day">
+      <div class="routine-time">Abends</div>
+      <div class="routine-content">
+        <div class="rt">🔁 Follow-Up-Check (10 Min)</div>
+        <div class="rd">Prüfen: Welche JuZes haben vor 3 Tagen eine Email bekommen und nicht geantwortet? → Einmal per WhatsApp oder Telefon nachhaken. Skript: "Hallo [Name], ich hatte Ihnen letzte Woche eine Email wegen eines kostenlosen Beatbox-Bootcamps geschickt — hatten Sie eine Minute?"</div>
+      </div>
+    </div>
+    <div class="routine-day">
+      <div class="routine-time">Freitag</div>
+      <div class="routine-content">
+        <div class="rt">📡 Live-Show (60 Min, ab JuZ #1)</div>
+        <div class="rd">Ab dem ersten zahlenden JuZ: Jeden Freitag 15:00 Uhr Live-Show. Alle aktiven JuZes gleichzeitig per Zoom. Kein Ausfall — das ist dein wichtigstes Produkt und der Hauptgrund warum sie bleiben.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box amber" style="margin-top: 24px;">
+    <div class="ib-icon">📊</div>
+    <div class="ib-body">
+      <div class="ib-title">Realistischer Zeitplan zum ersten Umsatz</div>
+      <div class="ib-text"><strong>Woche 1–2:</strong> Erste 10–15 Emails raus, noch keine Antworten nötig. <strong>Woche 3:</strong> Erste Rückmeldungen, erste Terminvereinbarungen. <strong>Monat 1:</strong> 2–4 Bootcamps geplant. <strong>Monat 2–3:</strong> Erste Bootcamp-Runden abgeschlossen, erste Abos live. <strong>Monat 4:</strong> 5–10 zahlende JuZes (200–400 €/Monat). Geduld ist hier der wichtigste Skill.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 RECHERCHE ═══ -->
+<section class="section" id="recherche">
+  <div class="section-tag">02 · Recherche</div>
+  <div class="section-title">JuZes finden — alle Quellen</div>
+  <div class="section-sub">Deutschland hat ~7.000 Jugendzentren verteilt über 16 Bundesländer und ~400 Landkreise. Hier sind alle Wege, wie du an Namen, Emails und Telefonnummern kommst.</div>
+
+  <div class="sources-grid">
+    <div class="source-card">
+      <div class="sc-icon">🗺️</div>
+      <div class="sc-name">Google Maps</div>
+      <div class="sc-url">maps.google.de</div>
+      <div class="sc-tip">Suchbegriff: "Jugendzentrum [Stadtname]" oder "JuZ [Postleitzahl]". Zeigt Öffnungszeiten, Telefon, Website. Schnellste Methode für einzelne Städte.</div>
+      <div class="sc-count">⚡ Schnellste Methode</div>
+    </div>
+    <div class="source-card">
+      <div class="sc-icon">🌐</div>
+      <div class="sc-name">jugendserver.de</div>
+      <div class="sc-url">www.jugendserver.de</div>
+      <div class="sc-tip">Bundesweites Verzeichnis der Jugendhilfe. Nach Bundesland und Landkreis filterbar. Enthält oft direkte Ansprechpersonen und Emails.</div>
+      <div class="sc-count">📋 ~3.000 Einträge</div>
+    </div>
+    <div class="source-card">
+      <div class="sc-icon">🏛️</div>
+      <div class="sc-name">Jugendamt-Websites</div>
+      <div class="sc-url">jugendamt.[landkreis].de</div>
+      <div class="sc-tip">Jeder Landkreis hat ein Jugendamt, das alle JuZes im Landkreis listet. Suche: "[Landkreisname] Jugendamt Einrichtungen". Goldgrube für Massenlisten.</div>
+      <div class="sc-count">📋 Vollständigste Listen</div>
+    </div>
+    <div class="source-card">
+      <div class="sc-icon">⛪</div>
+      <div class="sc-name">BDKJ</div>
+      <div class="sc-url">www.bdkj.de</div>
+      <div class="sc-tip">Bund der Deutschen Katholischen Jugend. Hat eigene Jugendhäuser in fast jeder Diözese. Kirchliche Träger zahlen oft zuverlässiger als kommunale.</div>
+      <div class="sc-count">~800 Einrichtungen</div>
+    </div>
+    <div class="source-card">
+      <div class="sc-icon">🔵</div>
+      <div class="sc-name">Stadtjugendring</div>
+      <div class="sc-url">[stadt]jugendring.de</div>
+      <div class="sc-tip">In jeder größeren Stadt gibt es einen Stadtjugendring — der listet ALLE Jugendorganisationen und -einrichtungen der Stadt. Suche: "[Stadtname] Stadtjugendring".</div>
+      <div class="sc-count">Für Großstädte ideal</div>
+    </div>
+    <div class="source-card">
+      <div class="sc-icon">📱</div>
+      <div class="sc-name">Instagram/Facebook</div>
+      <div class="sc-url">instagram.com</div>
+      <div class="sc-tip">Suche "Jugendzentrum" auf Instagram. JuZes mit aktivem Account sind besonders empfänglich für dein Angebot (sie wollen Content!). DM ist oft schneller als Email.</div>
+      <div class="sc-count">💡 Warmste Leads</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">Der Google-Maps-Trick für Masse</h3>
+  <div class="template-box blue-t">
+    <div class="template-label">Schritt-für-Schritt: 20 JuZes in 30 Minuten finden</div>
+    <div class="template-text">1. Google Maps öffnen → Karte auf eine Stadt oder Region zentrieren
+2. Suchbegriff eingeben: "Jugendzentrum" (ohne Stadtname — Maps zeigt alle in der Kartenansicht)
+3. Alle roten Pins sind deine Ziele
+4. Jeden Pin anklicken → Telefon, Website, Öffnungszeiten notieren
+5. Tipp: Zoom raus für größere Region, zoom rein für Stadtteile
+6. Mit Bing Maps oder Apple Maps wiederholen — andere Datenbanken, andere Treffer!
+7. Extras: "Jugendhaus", "Jugendtreff", "Offene Tür", "JuZ" als alternative Suchbegriffe</div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">Tracking-Tabelle (täglich führen)</h3>
+  <div class="info-box blue">
+    <div class="ib-icon">📄</div>
+    <div class="ib-body">
+      <div class="ib-title">Erstelle eine Google Sheets Tabelle mit diesen Spalten</div>
+      <div class="ib-text">Name des JuZ · Stadt · PLZ · Bundesland · Ansprechperson · Email · Telefon · Instagram · Erstkontakt-Datum · Kanal (Email/Tel/WA) · Status (Kontaktiert / Rückmeldung / Termin / Bootcamp 1 / Bootcamp 2 / Bootcamp 3 / Bootcamp 4 / Abo-Abschluss / Abgebrochen) · Notizen · Abo-Startdatum · MRR</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 ERSTKONTAKT ═══ -->
+<section class="section" id="erstkontakt">
+  <div class="section-tag">03 · Erstkontakt</div>
+  <div class="section-title">Die erste Nachricht — Vorlagen</div>
+  <div class="section-sub">Die erste Nachricht entscheidet alles. Sie muss kurz sein, keine Arbeit für den Empfänger erzeugen, und das Risiko komplett auf deiner Seite halten. Hier sind alle Kanäle mit exakten Vorlagen.</div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 0 0 14px;">📧 Email-Vorlage (Standardkanal)</h3>
+
+  <div class="template-box" style="position: relative;">
+    <div class="template-label">Email-Vorlage — Erstkontakt JuZ</div>
+    <button class="copy-btn" onclick="copyTemplate('tmpl-email')">Kopieren</button>
+    <div class="template-text" id="tmpl-email">Betreff: Kostenloses Beatbox-Bootcamp für [Name des JuZ]
+
+Hallo [Vorname der Ansprechperson],
+
+ich bin Beatbox-Coach und biete Jugendzentren deutschlandweit kostenlose
+Schnupper-Bootcamps an — ohne Verpflichtungen, ohne Kosten.
+
+Konkret: Ich komme einmal vorbei (90 Minuten), bringe den Jugendlichen
+Beatbox bei und zeige ihnen, wie sie daraus coole TikTok-Videos machen.
+Für Sie kein Aufwand — ich bring alles mit.
+
+Falls die Kids es lieben und Sie mehr wollen: Wir reden danach.
+Falls nicht: Keine Anrufe, keine Emails, kein Drama.
+
+Hätten Sie Interesse an einem Termin? Ein kurzes "Ja, gerne" reicht —
+ich kümmere mich um alles andere.
+
+Viele Grüße,
+[Dein Name]
+Beatbox Coach | [Deine Nummer] | [Deine Website/Instagram]
+
+P.S. Auf meinem Instagram [@dein_handle] sehen Sie, was die Kids bei
+anderen Jugendzentren bisher gemacht haben.</div>
+  </div>
+
+  <div class="info-box green">
+    <div class="ib-icon">✅</div>
+    <div class="ib-body">
+      <div class="ib-title">Warum diese Email funktioniert</div>
+      <div class="ib-text">Kurz (unter 100 Wörter). Kein Fachchinesisch. Kein Preis, keine Verpflichtung. Die Antwort ist maximal einfach ("Ja, gerne"). Der P.S. liefert sofort Social Proof. Der Betreff nennt das JuZ beim Namen — das wird geöffnet.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">💬 WhatsApp / Instagram DM Vorlage</h3>
+
+  <div class="template-box amber-t" style="position: relative;">
+    <div class="template-label">WhatsApp / Instagram DM</div>
+    <button class="copy-btn" onclick="copyTemplate('tmpl-wa')">Kopieren</button>
+    <div class="template-text" id="tmpl-wa">Hey [Vorname]! 👋
+
+Ich bin Beatbox-Coach und biete gerade kostenlosen Jugendzentren
+in [Bundesland/Region] ein Gratis-Bootcamp an.
+
+90 Minuten, Beatbox + TikTok-Content für eure Jungs & Mädels.
+Komplett kostenlos, keine Verpflichtung.
+
+Habt ihr Interesse? 🎤
+
+[Dein Name]</div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">📞 Telefon-Skript (wenn du anrufst)</h3>
+
+  <div class="info-box amber">
+    <div class="ib-icon">⚡</div>
+    <div class="ib-body">
+      <div class="ib-title">Wichtigste Regel beim Telefon</div>
+      <div class="ib-text">Du rufst an, um einen Termin zu bekommen — nicht um zu erklären was Beatbox ist. Halte es unter 60 Sekunden. Wenn sie Fragen haben: "Das erkläre ich alles beim Termin, macht mehr Spaß live."</div>
+    </div>
+  </div>
+
+  <div class="phone-script">
+    <div class="phone-line">
+      <div class="phone-who they">JuZ</div>
+      <div class="phone-text">Jugendzentrum [Name], guten Tag?</div>
+    </div>
+    <div class="phone-line">
+      <div class="phone-who me">Du</div>
+      <div class="phone-text">Guten Tag, mein Name ist [Name], ich bin Beatbox-Coach. Ich spreche kurz mit Ihnen — darf ich?</div>
+    </div>
+    <div class="phone-line">
+      <div class="phone-who they">JuZ</div>
+      <div class="phone-text">Ja, was gibt es?</div>
+    </div>
+    <div class="phone-line">
+      <div class="phone-who me">Du</div>
+      <div class="phone-text">Ich biete Jugendzentren in der Region gerade ein kostenloses 90-Minuten-Bootcamp an — Beatbox und TikTok-Content für Jugendliche, komplett gratis, kein Haken. Hätten Sie nächste Woche oder übernächste Woche einen Slot, wo ich vorbeikommen kann?</div>
+    </div>
+    <div class="phone-line">
+      <div class="phone-who they">JuZ</div>
+      <div class="phone-text"><em>(Meistens:)</em> Das klingt interessant... Wann denn genau?</div>
+    </div>
+    <div class="phone-line">
+      <div class="phone-who me">Du</div>
+      <div class="phone-text">Ich bin flexibel — was passt Ihnen besser, eher nachmittags oder abends? <em>(Lass sie wählen — dann ist es ihr Termin, nicht deiner)</em></div>
+    </div>
+    <div class="phone-line">
+      <div class="phone-who me">Du</div>
+      <div class="phone-text"><em>(Nach Termin-Bestätigung:)</em> Perfekt! Ich schicke Ihnen direkt eine kurze Bestätigungsmail — auf welche Adresse?</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">📬 Follow-Up nach 3 Tagen Stille</h3>
+
+  <div class="template-box blue-t" style="position: relative;">
+    <div class="template-label">Follow-Up Email nach 3 Tagen</div>
+    <button class="copy-btn" onclick="copyTemplate('tmpl-followup')">Kopieren</button>
+    <div class="template-text" id="tmpl-followup">Betreff: Re: Kostenloses Beatbox-Bootcamp für [JuZ Name]
+
+Hallo [Name],
+
+kurze Nachfrage — hatten Sie eine Minute, meine Email vom [Datum]
+zu lesen?
+
+Falls das Timing gerade nicht passt, sagen Sie einfach kurz Bescheid —
+kein Druck.
+
+[Dein Name]</div>
+  </div>
+
+  <div class="info-box blue">
+    <div class="ib-icon">🔢</div>
+    <div class="ib-body">
+      <div class="ib-title">Kontakt-Regel: 3 Versuche, dann aufhören</div>
+      <div class="ib-text">Versuch 1: Email Tag 1. Versuch 2: WhatsApp oder Follow-Up Email Tag 4. Versuch 3: Telefonanruf Tag 8. Danach: In CRM als "Pause" markieren, in 3 Monaten nochmal kontaktieren. Niemals öfter — das wirkt unprofessionell.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 EINWÄNDE ═══ -->
+<section class="section" id="einwaende">
+  <div class="section-tag">04 · Einwand-Killer</div>
+  <div class="section-title">Kein JuZ sagt wirklich Nein —<br>sie sagen nur noch nicht Ja</div>
+  <div class="section-sub">Jeder Einwand hat eine klare Antwort. Lerne diese auswendig — du wirst sie garantiert hören. Klick auf jeden Einwand für das exakte Antwort-Skript.</div>
+
+  <div class="objection-grid">
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <div class="obj-q">"Wir haben kein Budget dafür."</div>
+        <div class="obj-toggle">▼</div>
+      </div>
+      <div class="obj-answer">
+        <div class="oa-label">Deine Antwort</div>
+        <div class="oa-text">Das Gratis-Bootcamp kostet euch gar nichts. Und das Abo danach ist 40 € pro Monat — das fällt in jede "medienpädagogische Maßnahme"-Budgetzeile, die eigentlich jede Einrichtung hat. Ich schick euch gerne eine fertige Beschreibung für euren Träger.</div>
+        <div class="oa-script">"Kein Problem — das erste Bootcamp kostet Sie gar nichts. Und falls
+Sie danach Interesse haben: 40 Euro im Monat kann ich in einem Satz für
+Ihren Träger beschreiben, der das in jede Budgetzeile für
+Medienpädagogik passt. Darf ich Ihnen das nach dem Bootcamp zeigen?"</div>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <div class="obj-q">"Wir haben dafür keine Zeit / Kapazität."</div>
+        <div class="obj-toggle">▼</div>
+      </div>
+      <div class="obj-answer">
+        <div class="oa-label">Deine Antwort</div>
+        <div class="oa-text">Das ist bewusst so konzipiert, dass ihr fast nichts tun müsst. Du bringst alles mit, bereitest alles vor, du machst alles. Ihre einzige Aufgabe: Jugendliche in den Raum bringen.</div>
+        <div class="oa-script">"Das versteh ich — deshalb habe ich das Bootcamp bewusst so
+gestaltet, dass Sie nichts vorbereiten müssen. Sie bringen die
+Jugendlichen, ich kümmere mich um alles andere. Ich brauche von Ihnen
+nur einen Raum und 90 Minuten Zeit."</div>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <div class="obj-q">"Was genau ist Beatbox? Das kennen wir nicht."</div>
+        <div class="obj-toggle">▼</div>
+      </div>
+      <div class="obj-answer">
+        <div class="oa-label">Deine Antwort</div>
+        <div class="oa-text">Kurze Erklärung und sofort auf Instagram/TikTok verweisen. Bilder/Videos sagen mehr als Worte. Danach fragen, ob sie Jugendliche haben, die Musik mögen.</div>
+        <div class="oa-script">"Beatbox ist Musik mit dem Mund — Drums, Bässe, Melodien, alles
+ohne Instrument. Die Jugendlichen drehen davon TikToks, das geht viral.
+Schauen Sie kurz auf @[dein_handle] — da sehen Sie, was bei anderen
+JuZes passiert ist. Haben Ihre Jugendlichen Interesse an Musik
+oder Social Media?"</div>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <div class="obj-q">"Wir haben schon genug Angebote."</div>
+        <div class="obj-toggle">▼</div>
+      </div>
+      <div class="obj-answer">
+        <div class="oa-label">Deine Antwort</div>
+        <div class="oa-text">Nicht dagegen argumentieren. Stattdessen fragen, was sie schon haben, und dann zeigen, dass Beatbox etwas Einzigartiges ergänzt — besonders die TikTok-/Reichweite-Komponente.</div>
+        <div class="oa-script">"Das glaub ich sofort — ein gutes JuZ ist immer ausgebucht. Darf ich
+kurz fragen: Habt ihr schon etwas, das euren Jugendlichen
+Social-Media-Reichweite bringt? Denn das ist der Teil, der bei anderen
+JuZes wirklich gezündet hat — TikToks von den Kids gehen manchmal viral.
+Und das erste Bootcamp kostet euch trotzdem nichts."</div>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <div class="obj-q">"Wir müssen das erst mit dem Träger besprechen."</div>
+        <div class="obj-toggle">▼</div>
+      </div>
+      <div class="obj-answer">
+        <div class="oa-label">Deine Antwort</div>
+        <div class="oa-text">Das ist normal und gut. Das kostenlose Bootcamp läuft ohne Trägergenehmigung — danach hast du einen Verbündeten in der Einrichtung.</div>
+        <div class="oa-script">"Absolut verständlich. Das Bootcamp ist erst mal komplett kostenlos —
+dafür braucht ihr keine Genehmigung vom Träger. Lasst uns das Bootcamp
+machen, und wenn es den Jugendlichen gefällt, könnt ihr dem Träger
+dann sagen 'das hat funktioniert, wir wollen das fortführen'.
+Viel leichter als vorher um Erlaubnis bitten, oder?"</div>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <div class="obj-q">"40 € ist zu teuer / das können wir uns nicht leisten."</div>
+        <div class="obj-toggle">▼</div>
+      </div>
+      <div class="obj-answer">
+        <div class="oa-label">Deine Antwort</div>
+        <div class="oa-text">In Relation setzen — 40 € ist weniger als ein Ausflug oder ein Gastredner. Und du lieferst wöchentlich Wert, nicht einmalig.</div>
+        <div class="oa-script">"Ich verstehe den Impuls — lass mich das kurz in Relation setzen.
+40 Euro im Monat bedeutet: wöchentliche Live-Show mit allen Jugendlichen,
+ein ständig wachsendes Video-Archiv, und ihr seid Teil einer Community
+von Jugendzentren deutschlandweit. Das ist weniger als ein Kinobesuch
+für eure Gruppe. Und ihr könnt monatlich kündigen — kein Risiko."</div>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <div class="obj-q">"Die Jugendlichen bei uns interessieren sich dafür nicht."</div>
+        <div class="obj-toggle">▼</div>
+      </div>
+      <div class="obj-answer">
+        <div class="oa-label">Deine Antwort</div>
+        <div class="oa-text">Das hören fast alle VOR dem Bootcamp. Nach dem Bootcamp sagen sie das nie mehr. Auf die Erfahrung vertrösten, nicht auf Worte.</div>
+        <div class="oa-script">"Das sagen die meisten Einrichtungen vorher — und nach dem Bootcamp
+höre ich das nie mehr. Beatbox ist nämlich nicht 'das, was die coolen
+Kids machen' — es ist etwas, das jeder sofort lernen kann.
+Darf ich einfach einmal kommen und es versuchen? Wenn die Kids
+es tatsächlich langweilig finden, geh ich danach und störe euch nie wieder."</div>
+      </div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <div class="obj-q">"Können wir das erstmal schriftlich haben / eine Übersicht?"</div>
+        <div class="obj-toggle">▼</div>
+      </div>
+      <div class="obj-answer">
+        <div class="oa-label">Deine Antwort</div>
+        <div class="oa-text">Perfekt — das ist ein gutes Zeichen. Sie wollen einen Grund, Ja zu sagen. Schick den One-Pager sofort.</div>
+        <div class="oa-script">"Sehr gerne! Ich schicke Ihnen innerhalb der nächsten Stunde eine
+kurze Übersicht — eine Seite, kein Kauderwelsch. Auf welche Adresse?
+Und darf ich gleichzeitig eine Terminanfrage für das erste Bootcamp
+mitsenden, damit Sie alles auf einen Blick haben?"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 BOOTCAMPS ═══ -->
+<section class="section" id="bootcamps">
+  <div class="section-tag">05 · Bootcamps 1–4</div>
+  <div class="section-title">Die 4 Bootcamps — minutiös</div>
+  <div class="section-sub">Jedes Bootcamp hat eine klare Rolle. Du folgst diesem Plan bei jedem JuZ exakt gleich. Keine Improvisation — das ist ein System, das skaliert.</div>
+
+  <div class="info-box amber">
+    <div class="ib-icon">📌</div>
+    <div class="ib-body">
+      <div class="ib-title">Die goldene Regel der Bootcamps</div>
+      <div class="ib-text">Verkaufe niemals in Bootcamp 1, 2 oder 3. Gib nur Wert. Der Verkauf passiert von selbst — weil sie nach Bootcamp 3 bereits auf das Abo warten. Du fragst in Bootcamp 4 nur, wann sie starten wollen.</div>
+    </div>
+  </div>
+
+  <div class="bootcamp-grid">
+    <div class="bc-card bc-1">
+      <div class="bc-header">
+        <div class="bc-num">BOOTCAMP 1 · Gratis</div>
+        <div class="bc-title">Der erste Eindruck</div>
+        <div class="bc-sub">Ziel: Begeisterung erzeugen, Vertrauen aufbauen</div>
+      </div>
+      <div class="bc-body">
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Ankunft 15 Min früher:</strong> Sprich mit den Pädagogen. Frag nach Namen der Jugendlichen, Alter, was sie gerne machen. Das macht dich menschlich.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Warm-Up (10 Min):</strong> Wer kennt Beatbox? Videos zeigen (Ed Sheeran live, Hobbit-Beatboxer, Reeps One). Begeisterung entsteht durch Vorbilder, nicht durch Erklärung.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Basics live (30 Min):</strong> Lip Bass, Hi-Hat, Snare — alle drei in einer Session. Jeder macht's nach. Wer es zuerst hinbekommt: großes Lob, Applaus.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Freestyle-Runde (20 Min):</strong> Jugendliche machen Battle gegeneinander. Publikum entscheidet. Du moderierst. Energie geht durch die Decke.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>TikTok-Moment (15 Min):</strong> Zeig, wie man ein 15-Sek Video dreht. Ein Jugendlicher postet es noch im Bootcamp. Das ist ihr Stolz-Moment.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Abschluss:</strong> Alle klatschen. Du sagst: "Ich komme nächsten Monat wieder — ihr lernt dann mehr Moves." Kein Preis. Kein Abo. Nur ein Versprechen.</div></div>
+      </div>
+    </div>
+
+    <div class="bc-card bc-2">
+      <div class="bc-header">
+        <div class="bc-num">BOOTCAMP 2 · Gratis</div>
+        <div class="bc-title">Content Creation Workshop</div>
+        <div class="bc-sub">Ziel: JuZ-TikTok-Account aufbauen, Bindung vertiefen</div>
+      </div>
+      <div class="bc-body">
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Recap (10 Min):</strong> Wer hat seit letztem Mal geübt? Kurze Vorstellung der Fortschritte. Das zeigt ihnen, dass sie sich verbessert haben.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Fortgeschrittene Moves (25 Min):</strong> Inward Bass, Throat Bass, Wob Bass. Ein neuer Trick pro Person, je nach Level. Individuelles Coaching.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>TikTok-Strategie (20 Min):</strong> Zeig echte JuZ-TikToks mit Millionen Views. Erkläre: Thumbnail, Text, Sound, Hashtags. Gemeinsam einen Post-Plan für ihr JuZ erstellen.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Content-Produktion (20 Min):</strong> 3 TikToks werden live gedreht. Du redigierst live in CapCut. Noch im Bootcamp hochgeladen. Kommentare lesen = Motivation.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Cliffhanger:</strong> "Nächstes Mal verbindet ihr euch live mit einem anderen Jugendzentrum und macht ein Battle. Die haben schon 2 Wochen Vorsprung..." Das lässt sie nicht schlafen.</div></div>
+      </div>
+    </div>
+
+    <div class="bc-card bc-3">
+      <div class="bc-header">
+        <div class="bc-num">BOOTCAMP 3 · Gratis</div>
+        <div class="bc-title">Inter-JuZ Battle (Live-Vernetzung)</div>
+        <div class="bc-sub">Ziel: Kollektive Begeisterung, Netzwerk zeigen</div>
+      </div>
+      <div class="bc-body">
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Setup (10 Min):</strong> Zoom-Link an alle teilnehmenden JuZes senden. Laptop oder TV im Raum aufstellen. Wenn zwei JuZes gleichzeitig live sind: Energie verdoppelt sich.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Vorstellungsrunde (10 Min):</strong> Jedes JuZ stellt sich kurz vor (Stadtname, wie viele Jugendliche). Pädagogen sehen andere Pädagogen → Peer-to-Peer Legitimierung.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Gemeinsamer Unterricht (20 Min):</strong> Du coachst alle gleichzeitig. Alle lernen denselben Move. Wer es zuerst kann, zeigt es allen anderen live.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Battle (25 Min):</strong> JuZ vs. JuZ. Publikum (andere JuZes) stimmt ab. Das Gefühl: Sie sind Teil etwas Größerem. Nationalweite Community. Das hat kein anderes Angebot.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Key Message:</strong> "Das passiert jede Woche mit allen JuZes, die dabei sind. Ihr wollt dabei sein." — Kein Preis. Nur das Bild im Kopf.</div></div>
+      </div>
+    </div>
+
+    <div class="bc-card bc-4">
+      <div class="bc-header">
+        <div class="bc-num">BOOTCAMP 4 · Gratis → Abo-Pitch</div>
+        <div class="bc-title">Der Abschluss</div>
+        <div class="bc-sub">Ziel: Abo abschließen — natürlich, ohne Druck</div>
+      </div>
+      <div class="bc-body">
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Normales Bootcamp (50 Min):</strong> Neuer Content, neuer Move, Battle. Wie immer. Nicht anders — keine Andeutung, dass etwas kommt.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>5-Minuten-Pause:</strong> Jugendliche gehen raus. Du sprichst kurz mit Pädagogin/Pädagoge unter vier Augen.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Das Gespräch (sieh Abschnitt 06):</strong> Kurz, direkt, ohne Druck. Du fragst: Wann wollen sie starten, nicht ob.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Falls Ja:</strong> Stripe-Link zusenden noch am selben Tag. Erste Rechnung automatisch generiert. Erster Live-Show-Termin mitteilen.</div></div>
+        <div class="bc-item"><div class="bc-dot"></div><div class="bc-item-text"><strong>Falls Nein:</strong> "Kein Problem — ich schreibe euch in einem Monat nochmal." Kein Drama. Du hast 4 kostenlose Bootcamps gegeben. Die werden es sich noch überlegen.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 ABO-PITCH ═══ -->
+<section class="section" id="abopitch">
+  <div class="section-tag">06 · Abo-Gespräch</div>
+  <div class="section-title">Das 40-€-Gespräch —<br>wie du es führst</div>
+  <div class="section-sub">Nach 4 kostenlosen Bootcamps ist das Gespräch keine Verkaufssituation mehr — es ist eine Bestätigung. So läuft es ab.</div>
+
+  <div class="template-box" style="position: relative;">
+    <div class="template-label">Das exakte Gespräch (unter 5 Minuten)</div>
+    <button class="copy-btn" onclick="copyTemplate('tmpl-pitch')">Kopieren</button>
+    <div class="template-text" id="tmpl-pitch">Du: "Bevor die Kids zurückkommen — darf ich kurz was ansprechen?"
+
+JuZ: "Natürlich."
+
+Du: "Wir haben jetzt 4 Sessions gemacht. Wie fanden Sie es?"
+
+JuZ: "Super, die Kids lieben es."
+
+Du: "Freut mich. Ich möchte das gerne weiterführen — und zwar
+dauerhaft. Ab jetzt gibt es jede Woche eine Live-Show, alle
+Jugendzentren deutschlandweit gleichzeitig. Battles, neue Moves,
+Content. Das kostet 40 Euro im Monat, monatlich kündbar.
+
+Passt das in euer Budget?"
+
+--- Falls JA ---
+"Perfekt. Ich schicke Ihnen heute noch den Zahlungslink,
+der erste Monat läuft automatisch. Der nächste Live-Termin
+ist [Datum], immer freitags um 15 Uhr."
+
+--- Falls ZÖGERN ---
+"Das entspricht ungefähr 1,30 Euro pro Tag. Ich schreibe Ihnen
+außerdem eine Formulierung für Ihren Träger, damit das in die
+Budgetzeile für medienpädagogische Maßnahmen passt.
+Darf ich das tun?"
+
+--- Falls NEIN ---
+"Alles klar. Kein Druck. Darf ich mich in einem Monat
+nochmal melden, falls sich etwas ändert?"</div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">Träger-Formulierung (für das Budget)</h3>
+  <div class="template-box blue-t" style="position: relative;">
+    <div class="template-label">Formulierung für Trägerantrag / Budgetgespräch</div>
+    <button class="copy-btn" onclick="copyTemplate('tmpl-traeger')">Kopieren</button>
+    <div class="template-text" id="tmpl-traeger">Titel: Medienpädagogisches Angebot — Beatbox & Social Media
+
+Beschreibung:
+Wöchentliches interaktives Online-Coaching für Jugendliche im Bereich
+digitale Medienkompetenz und musikalische Ausdrucksfähigkeit.
+
+Die Jugendlichen erlernen:
+- Beatbox als musikalische Kompetenz (Kreativität, Ausdruck)
+- Content Creation (TikTok/Reels) als digitale Medienkompetenz
+- Kooperatives Lernen in einer bundesweiten JuZ-Community
+
+Format: Wöchentliche Live-Session (60 Min), Video-Archiv für
+eigenständiges Lernen, interaktive Community
+
+Kosten: 40,00 € / Monat (monatlich kündbar)
+Anbieter: [Dein Name], Beatbox-Coach
+Zielgruppe: Jugendliche ab 10 Jahren</div>
+  </div>
+
+  <div class="info-box green">
+    <div class="ib-icon">💰</div>
+    <div class="ib-body">
+      <div class="ib-title">Budgettöpfe die für dich zahlen</div>
+      <div class="ib-text"><strong>Medienpädagogik:</strong> Fast jede Einrichtung hat diesen Topf — 40 € passt problemlos rein. <strong>Offene Jugendarbeit:</strong> Für JuZes in freier Trägerschaft oft der flexibelste Topf. <strong>Kinder- und Jugendplan:</strong> Bundesfördertöpfe für externe Angebote. <strong>Jugendamt-Förderung:</strong> Manche Landkreise subventionieren externe Coaches direkt.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 RETENTION ═══ -->
+<section class="section" id="retention">
+  <div class="section-tag">07 · Retention</div>
+  <div class="section-title">JuZes halten — Churn auf 0</div>
+  <div class="section-sub">Ein JuZ das kündigt kostet dich 40 €/Monat dauerhaft. Ein JuZ das bleibt ist passives Einkommen. Diese Strategien sorgen dafür, dass niemand aufhört.</div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-family: var(--display); font-size: 15px; font-weight: 700; margin-bottom: 16px;">Was JuZes zum Kündigen bringt</h3>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num-col"><div class="sn">⚠</div></div>
+          <div class="step-body">
+            <div class="step-title">Live-Show fällt aus</div>
+            <div class="step-desc">1 Ausfall: sie denken "ok, passiert". 2 Ausfälle: "vielleicht nicht zuverlässig". 3 Ausfälle: Kündigung. Niemals ausfallen lassen — notfalls 30-Minuten-Notfallshow.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-col"><div class="sn">⚠</div></div>
+          <div class="step-body">
+            <div class="step-title">Jugendliche verlieren Interesse</div>
+            <div class="step-desc">Passiert wenn der Content sich wiederholt. Lösung: Challenges, Gäste (andere Beatboxer live einladen), neue Moves alle 3 Wochen.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-col"><div class="sn">⚠</div></div>
+          <div class="step-body">
+            <div class="step-title">Pädagogen-Wechsel</div>
+            <div class="step-desc">Die Person die dich liebt, geht — neuer Pädagoge kennt dich nicht. Lösung: Nach jedem Bootcamp kurze Email an die Einrichtung (nicht nur Kontaktperson) damit das Wissen bleibt.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family: var(--display); font-size: 15px; font-weight: 700; margin-bottom: 16px;">Retention-Strategien</h3>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num-col"><div class="sn">✅</div></div>
+          <div class="step-body">
+            <div class="step-title">Monatliche Highlights</div>
+            <div class="step-desc">Schick jedem JuZ am Monatsende ein kurzes Video-Highlight ihrer Jugendlichen. 5 Minuten Aufwand, enormer emotionaler Wert. Sie zeigen es dem Träger = du rechtfertigst die 40 €.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-col"><div class="sn">✅</div></div>
+          <div class="step-body">
+            <div class="step-title">Deutschlandweite Meisterschaften</div>
+            <div class="step-desc">Einmal im Quartal: JuZ-Beatbox-Meisterschaft. Alle JuZes stimmen ab. Sieger-JuZ bekommt Urkunde (digital). Kein JuZ will die Meisterschaft verpassen.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num-col"><div class="sn">✅</div></div>
+          <div class="step-body">
+            <div class="step-title">Empfehlungs-Programm</div>
+            <div class="step-desc">JuZ empfiehlt anderes JuZ → 1 Freimonat. Sie reden sowieso miteinander. Mach es zu einem System. Günstigster Vertriebskanal den du haben kannst.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box blue" style="margin-top: 16px;">
+    <div class="ib-icon">📞</div>
+    <div class="ib-body">
+      <div class="ib-title">Kündigungs-Rettungs-Protokoll</div>
+      <div class="ib-text">Wenn ein JuZ kündigt: Sofort anrufen (nicht emailen). Frage: "Was war der Hauptgrund?" Wenn Budget → 1 Freimonat anbieten. Wenn Desinteresse → Persönliches Angebot für ein Sonder-Bootcamp (einmalig, gratis). Von 10 Kündigen werden so 3–4 gerettet.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 LIVE-SHOW ═══ -->
+<section class="section" id="liveshow">
+  <div class="section-tag">08 · Live-Show</div>
+  <div class="section-title">Die wöchentliche Live-Show — Ablaufplan</div>
+  <div class="section-sub">Das ist dein Hauptprodukt nach dem Abo-Abschluss. 60 Minuten jeden Freitag um 15:00 Uhr. So läuft eine professionelle Show ab.</div>
+
+  <div class="info-box amber">
+    <div class="ib-icon">🕒</div>
+    <div class="ib-body">
+      <div class="ib-title">Technisches Setup (einmalig einrichten)</div>
+      <div class="ib-text">Zoom (kostenlos bis 40 Min, Webinar-Version für mehr) oder YouTube Live. Laptop + externe Webcam + Klemmmikro (~30 €). Jedes JuZ bekommt denselben wiederkehrenden Zoom-Link — nie ändern. Fester Slot: Freitag 15:00 Uhr.</div>
+    </div>
+  </div>
+
+  <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 20px 0;">
+    <div style="background: var(--bg); padding: 14px 20px; border-bottom: 1px solid #1a2030;">
+      <span style="font-family: var(--mono); font-size: 11px; color: var(--accent);">SHOW-ABLAUF · 60 MINUTEN · FREITAG 15:00 UHR</span>
+    </div>
+    <table class="data-table" style="margin: 0;">
+      <thead>
+        <tr>
+          <th style="width: 80px;">Zeit</th>
+          <th style="width: 160px;">Segment</th>
+          <th>Was du machst</th>
+          <th style="width: 120px;">Warum wichtig</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>15:00</strong></td>
+          <td><strong>Begrüßung</strong></td>
+          <td>Alle JuZes begrüßen (Stadtname nennen). "Heute mit uns: Berlin, Hamburg, München..." — Jedes JuZ fühlt sich gesehen</td>
+          <td><span class="badge badge-b">Bindung</span></td>
+        </tr>
+        <tr>
+          <td><strong>15:05</strong></td>
+          <td><strong>Recap + Highligts</strong></td>
+          <td>TikTok der Woche zeigen (von einer teilnehmenden Einrichtung). Kurzer Applaus. Das JuZ das gezeigt wird, ist mega stolz.</td>
+          <td><span class="badge badge-g">Motivation</span></td>
+        </tr>
+        <tr>
+          <td><strong>15:10</strong></td>
+          <td><strong>Neuer Move</strong></td>
+          <td>30-Minuten-Kernzeit: 1 neuer Beatbox-Trick, erklärt in 3 Schwierigkeitsstufen. Jugendliche machen nach, Pädagogin moderiert vor Ort.</td>
+          <td><span class="badge badge-p">Content</span></td>
+        </tr>
+        <tr>
+          <td><strong>15:40</strong></td>
+          <td><strong>Challenge</strong></td>
+          <td>Wöchentliche Challenge: "Wer lernt bis nächste Woche den Tongue Bass?" Erinschicken via TikTok mit eurem Hashtag. Beste Einreichung wird nächste Woche gezeigt.</td>
+          <td><span class="badge badge-a">Retention</span></td>
+        </tr>
+        <tr>
+          <td><strong>15:50</strong></td>
+          <td><strong>Live-Battle</strong></td>
+          <td>2 JuZes werden random ausgewählt. 30-Sekunden-Battle per Zoom. Alle anderen JuZes stimmen per Chat ab (1-2-3-4 tippen).</td>
+          <td><span class="badge badge-g">Community</span></td>
+        </tr>
+        <tr>
+          <td><strong>15:58</strong></td>
+          <td><strong>Ausblick</strong></td>
+          <td>"Nächste Woche: [Thema]. Wir sehen uns Freitag!" Immer mit Cliffhanger enden. Niemals langweilig schließen.</td>
+          <td><span class="badge badge-b">Bindung</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ 09 VORLAGEN ═══ -->
+<section class="section" id="vorlagen">
+  <div class="section-tag">09 · Vorlagen-Bibliothek</div>
+  <div class="section-title">Alle Texte zum Kopieren</div>
+  <div class="section-sub">Hier findest du alle Vorlagen gesammelt. Passe [Platzhalter in Klammern] an — der Rest passt so.</div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 0 0 14px;">Bestätigungsmail nach Termin-Zusage</h3>
+  <div class="template-box" style="position: relative;">
+    <button class="copy-btn" onclick="copyTemplate('tmpl-confirm')">Kopieren</button>
+    <div class="template-text" id="tmpl-confirm">Betreff: Bestätigung Beatbox-Bootcamp am [Datum]
+
+Hallo [Name],
+
+kurze Bestätigung: Ich freue mich auf unser Bootcamp am [Datum] um
+[Uhrzeit] bei euch in [Ort].
+
+Ich brauche von euch:
+- Einen Raum (egal wie groß)
+- Ca. 5–20 Jugendliche
+- Optional: Bluetooth-Lautsprecher (ich bring notfalls meinen mit)
+
+Ich bringe alles andere mit. Keine Vorbereitung nötig.
+
+Bei Fragen jederzeit melden: [Deine Nummer]
+
+Bis dann!
+[Dein Name]</div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 24px 0 14px;">Nach dem Bootcamp — Danke-Email</h3>
+  <div class="template-box amber-t" style="position: relative;">
+    <button class="copy-btn" onclick="copyTemplate('tmpl-thanks')">Kopieren</button>
+    <div class="template-text" id="tmpl-thanks">Betreff: Danke! + Hier die TikTok-Videos von heute
+
+Hallo [Name],
+
+vielen Dank für heute — die Energie bei euch war wirklich toll!
+
+Ich habe einige kurze Clips vom Bootcamp für euch:
+→ [Link zu Videos / Google Drive Ordner]
+
+Gerne könnt ihr die auf euren Social-Media-Kanälen teilen.
+Beim nächsten Termin ([Datum]) machen wir mit Content Creation
+weiter — die Jugendlichen lernen, wie man daraus TikToks dreht.
+
+Bis dann!
+[Dein Name]</div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 24px 0 14px;">Abo-Bestätigung nach Ja</h3>
+  <div class="template-box" style="position: relative;">
+    <button class="copy-btn" onclick="copyTemplate('tmpl-abo')">Kopieren</button>
+    <div class="template-text" id="tmpl-abo">Betreff: Willkommen in der JuZ Beatbox Community! 🎤
+
+Hallo [Name]!
+
+Herzlich willkommen — wir freuen uns, dass [Name des JuZ]
+jetzt dabei ist!
+
+Hier ist alles auf einen Blick:
+
+💳 Zahlung: Der Zahlungslink läuft automatisch monatlich.
+   Erste Abbuchung: [Datum]. → [Stripe-Link]
+
+📡 Live-Show: Jeden Freitag um 15:00 Uhr.
+   Zoom-Link (bitte speichern): [Zoom-Link]
+   (Dieser Link ändert sich nie!)
+
+📚 Video-Archiv: Alle bisherigen Bootcamp-Videos unter:
+   [Skool/Notion-Link]
+
+👋 Euer erster Freitag: [nächstes Datum]
+   Einfach auf den Link klicken, Jugendliche vor dem Bildschirm
+   versammeln — los geht's!
+
+Bei Fragen: Jederzeit melden.
+[Dein Name]</div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 24px 0 14px;">Monatliches Highlight-Update (an alle JuZes)</h3>
+  <div class="template-box blue-t" style="position: relative;">
+    <button class="copy-btn" onclick="copyTemplate('tmpl-monthly')">Kopieren</button>
+    <div class="template-text" id="tmpl-monthly">Betreff: [Monat] Rückblick — eure besten Momente 🎤
+
+Hey [Name]!
+
+Was für ein [Monat]! Hier die Highlights:
+
+🏆 TikTok des Monats: [JuZ-Name] aus [Stadt] mit [X] Aufrufen
+📈 Neuer Rekord: Insgesamt [X] JuZes in der Community
+🥊 Battle-Sieger: [JuZ-Name] hat die Monats-Meisterschaft gewonnen
+
+Eure Highlights aus diesem Monat:
+→ [Was das JuZ selbst gemacht hat]
+
+Nächsten Monat: [Teaser für nächsten Monat].
+
+Bis Freitag!
+[Dein Name]</div>
+  </div>
+</section>
+
+<!-- ═══ 10 RECHT ═══ -->
+<section class="section" id="recht">
+  <div class="section-tag">10 · Recht & Steuern</div>
+  <div class="section-title">Rechtliches — alles Wichtige</div>
+  <div class="section-sub">Kein Ersatz für einen Steuerberater — aber genug um loszulegen. Diese Punkte gelten speziell für deine Situation als Werkstudent + Selbstständiger.</div>
+
+  <div class="info-box red">
+    <div class="ib-icon">⚠️</div>
+    <div class="ib-body">
+      <div class="ib-title">Wichtiger Hinweis</div>
+      <div class="ib-text">Das hier ist allgemeine Information, keine Rechtsberatung. Für Steuern und Sozialversicherung: einmalig einen Steuerberater konsultieren (ca. 100–200 €, gut investiert). Alles andere hier kannst du selbst umsetzen.</div>
+    </div>
+  </div>
+
+  <div class="legal-grid">
+    <div class="legal-card">
+      <div class="lc-badge badge-g">Machbar</div>
+      <div class="lc-title">Kleingewerbe anmelden</div>
+      <div class="lc-text">Online beim Gewerbeamt deiner Gemeinde. Kosten: ~20–65 €. Als Beatbox-Coach bist du kein Freiberufler (das ist nur Künstler/Lehrer bei bestimmten Bedingungen). Kleingewerbe ist der einfachste Weg. Bis 22.000 € Jahresumsatz gilt Kleinunternehmerregelung → keine Umsatzsteuer ausweisen, minimal Bürokratie.</div>
+    </div>
+    <div class="legal-card">
+      <div class="lc-badge badge-a">Beachten</div>
+      <div class="lc-title">Werkstudent + Gewerbe</div>
+      <div class="lc-text">Werkstudentenstatus bleibt erhalten wenn: Gesamtarbeitszeit (Job + Selbstständig) unter 20h/Woche im Semester. Die Selbstständigkeit zählt mit. Plane das ein. Über 20h verlierst du den günstigen Werkstudenten-Sozialversicherungsstatus. Semesterferien: bis 40h/Woche erlaubt.</div>
+    </div>
+    <div class="legal-card">
+      <div class="lc-badge badge-r">Pflicht</div>
+      <div class="lc-title">DSGVO bei Minderjährigen</div>
+      <div class="lc-text">Für Video-Calls mit Minderjährigen braucht jedes JuZ eine Elterneinwilligung. Das ist IHRE Pflicht, nicht deine — du lieferst nur die Vorlage. Wichtig: Du speicherst keine Aufnahmen der Jugendlichen ohne gesonderte Einwilligung. Live-Shows sind ok, aufzeichnen für Archiv braucht Einwilligung.</div>
+    </div>
+    <div class="legal-card">
+      <div class="lc-badge badge-b">Praktisch</div>
+      <div class="lc-title">Abo-Vertrag mit JuZes</div>
+      <div class="lc-text">Kein komplizierter Vertrag nötig. Es reicht eine Email-Bestätigung mit: Name der Einrichtung, Leistung (wöchentliche Live-Show + Archiv), Preis (40 €/Monat), Laufzeit (monatlich kündbar), Zahlungsweise (Stripe). Für staatliche oder kirchliche Träger: kurzer 1-seitiger Dienstleistungsvertrag empfohlen (~150 € beim Anwalt einmalig erstellen lassen).</div>
+    </div>
+    <div class="legal-card">
+      <div class="lc-badge badge-a">Auf Reisen</div>
+      <div class="lc-title">Steuerwohnsitz</div>
+      <div class="lc-text">Solange du in Deutschland gemeldet bist (z.B. bei Eltern oder Freunden), bist du in Deutschland steuerpflichtig — auch wenn du auf Reisen bist. Einfachste Lösung: Wohnsitz NICHT abmelden. Du bist "Digital Nomad mit deutschem Wohnsitz". Keine steuerliche Grauzone, keine Probleme.</div>
+    </div>
+    <div class="legal-card">
+      <div class="lc-badge badge-g">Einfach</div>
+      <div class="lc-title">Rechnungsstellung</div>
+      <div class="lc-text">Stripe generiert automatisch Rechnungen. Als Kleinunternehmer muss die Rechnung enthalten: Dein Name + Anschrift, Name + Anschrift des JuZ, Datum, Leistungsbeschreibung, Betrag, und den Satz: "Gemäß §19 UStG wird keine Umsatzsteuer berechnet." Das war's.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">DSGVO-Einwilligung Vorlage (an JuZ weitergeben)</h3>
+  <div class="template-box red-t" style="position: relative;">
+    <div class="template-label">DSGVO Einwilligungserklärung Vorlage — Für JuZes zum Anpassen</div>
+    <button class="copy-btn" onclick="copyTemplate('tmpl-dsgvo')">Kopieren</button>
+    <div class="template-text" id="tmpl-dsgvo">EINWILLIGUNGSERKLÄRUNG
+Digitales Beatbox-Coaching | [Name des Jugendzentrums]
+
+Ich, [Name des Erziehungsberechtigten], bin damit einverstanden, dass
+mein Kind [Name des Kindes], geb. [Datum], an den digitalen
+Beatbox-Coaching-Sessions von [Dein Name] teilnimmt.
+
+Ich stimme zu:
+☐ Teilnahme an wöchentlichen Live-Video-Sessions per Zoom
+☐ Nutzung von Bild/Ton meines Kindes im Rahmen der Live-Session
+   (nicht aufgezeichnet, nicht gespeichert)
+
+Ich widerspreche:
+☐ Der Veröffentlichung von Videoaufnahmen meines Kindes
+   (bitte separat anfragen)
+
+Diese Einwilligung kann jederzeit widerrufen werden.
+
+Ort, Datum: ____________________
+Unterschrift: ____________________
+
+[Name des Jugendzentrums] ist datenschutzrechtlich verantwortlich
+für die Aufbewahrung dieser Einwilligungen.</div>
+  </div>
+</section>
+
+<!-- ═══ 11 TOOLS ═══ -->
+<section class="section" id="tools">
+  <div class="section-tag">11 · Tools & Kosten</div>
+  <div class="section-title">Vollständige Kostenaufstellung</div>
+  <div class="section-sub">Alle Tools die du brauchst — von Phase 1 bis zur Weltreise. Geordnet nach Prio und Kosten.</div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tc-name">Zoom Free</div>
+      <div class="tc-price free">0 € / Monat</div>
+      <div class="tc-use">Live-Show bis 40 Min, bis zu 100 Teilnehmer. Reicht für den Anfang. Wechsel zu Zoom Webinar wenn &gt;40 Min nötig.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-name">Stripe</div>
+      <div class="tc-price free">0 € + 1,5 % Gebühr</div>
+      <div class="tc-use">Automatische Abo-Abrechnung. Rechnungen automatisch generiert. Für EU-Kunden SEPA Lastschrift (günstiger als Kreditkarte).</div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-name">Notion</div>
+      <div class="tc-price free">0 € / Monat</div>
+      <div class="tc-use">Video-Archiv, Dokumentation, öffentliche JuZ-Infoseite. Ersetzt die eigene Website vollständig in Phase 1.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-name">Brevo (Sendinblue)</div>
+      <div class="tc-price free">0 € bis 300 Mails/Tag</div>
+      <div class="tc-use">Email-Marketing, monatliche Highlights. Automatische Sequenzen nach Abo-Abschluss einrichten. Reicht für &gt;100 JuZes.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-name">Google Sheets</div>
+      <div class="tc-price free">0 €</div>
+      <div class="tc-use">JuZ-Tracking-Tabelle. Status, Kontakte, Datum, MRR — alles an einem Ort. Kein teureres CRM nötig bis 200+ JuZes.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-name">CapCut</div>
+      <div class="tc-price free">0 €</div>
+      <div class="tc-use">TikTok-Videoschnitt live im Bootcamp. Sehr einfach, Jugendliche können es sofort selbst benutzen. Android + iOS + Desktop.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-name">Skool.com (Hobby)</div>
+      <div class="tc-price paid">9 $ / Monat</div>
+      <div class="tc-use">Community + Kursarchiv + Live-Events. Ab Phase 2 empfohlen. Stripe-Integration. Kündigung jederzeit. Wechsel zu Pro ab ~42 JuZes.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-name">Calendly Free</div>
+      <div class="tc-price free">0 €</div>
+      <div class="tc-use">JuZes buchen selbst Termine für Bootcamps. Kein Email-Ping-Pong. Direkte Kalenderintegration. Reicht für 1-Personen-Business.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-name">Externe Webcam + Mikro</div>
+      <div class="tc-price paid">~50 € einmalig</div>
+      <div class="tc-use">Logitech C920 + Klemmmikrofon. Einmalige Investition. Professionelles Bild in der Live-Show = wirkt seriöser als integrierte Laptop-Cam.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">Kostenübersicht nach Phase</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>JuZes</th>
+        <th>MRR (Einnahmen)</th>
+        <th>Tools-Kosten</th>
+        <th>Netto MRR</th>
+        <th>Marge</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Start</strong></td>
+        <td>0–5</td>
+        <td>0–200 €</td>
+        <td>~10 €</td>
+        <td>~190 €</td>
+        <td><span class="badge badge-g">95 %</span></td>
+      </tr>
+      <tr>
+        <td><strong>Früh</strong></td>
+        <td>5–20</td>
+        <td>200–800 €</td>
+        <td>~20 €</td>
+        <td>~780 €</td>
+        <td><span class="badge badge-g">97 %</span></td>
+      </tr>
+      <tr>
+        <td><strong>Wachstum</strong></td>
+        <td>20–50</td>
+        <td>800–2.000 €</td>
+        <td>~100 €</td>
+        <td>~1.900 €</td>
+        <td><span class="badge badge-g">95 %</span></td>
+      </tr>
+      <tr>
+        <td><strong>Scale</strong></td>
+        <td>50–150</td>
+        <td>2.000–6.000 €</td>
+        <td>~200 €</td>
+        <td>~5.800 €</td>
+        <td><span class="badge badge-g">97 %</span></td>
+      </tr>
+      <tr>
+        <td><strong>Ziel</strong></td>
+        <td>200+</td>
+        <td>8.000 €+</td>
+        <td>~400 €</td>
+        <td>~7.600 €</td>
+        <td><span class="badge badge-g">95 %</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══ 12 BUNDESLÄNDER ═══ -->
+<section class="section" id="bundeslaender">
+  <div class="section-tag">12 · Bundesländer & Verzeichnisse</div>
+  <div class="section-title">Wo du anfängst — und warum</div>
+  <div class="section-sub">Diese Reihenfolge maximiert deine Effizienz. Start in bevölkerungsreichen Bundesländern mit vielen JuZes, dann in die Fläche.</div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Priorität</th>
+        <th>Bundesland</th>
+        <th>Geschätzte JuZes</th>
+        <th>Akquise-Strategie</th>
+        <th>Key-Ressource</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-r">PRIO 1</span></td>
+        <td><strong>NRW</strong></td>
+        <td>~1.500</td>
+        <td>Stadtjugendring Köln, Düsseldorf, Dortmund zuerst. Google Maps "Jugendzentrum [Großstadt]". Dichte ist extrem hoch.</td>
+        <td>jugend.nrw.de</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-r">PRIO 1</span></td>
+        <td><strong>Bayern</strong></td>
+        <td>~900</td>
+        <td>München, Nürnberg, Augsburg als Ankerpunkte. Dann Landkreise drumherum. Kirchliche Träger (BDKJ Bayern) sehr offen.</td>
+        <td>bjr.de (Bay. Jugendring)</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-a">PRIO 2</span></td>
+        <td><strong>Baden-Württemberg</strong></td>
+        <td>~700</td>
+        <td>Stuttgart, Mannheim, Freiburg. Jugendgemeinderäte als Türöffner nutzen.</td>
+        <td>jugendstiftung-bw.de</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-a">PRIO 2</span></td>
+        <td><strong>Hessen</strong></td>
+        <td>~500</td>
+        <td>Frankfurt, Wiesbaden, Kassel. Landesjugendamt Hessen listet alle geförderten Einrichtungen.</td>
+        <td>ljh.de</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-a">PRIO 2</span></td>
+        <td><strong>Niedersachsen</strong></td>
+        <td>~500</td>
+        <td>Hannover als Hub. Flächenland → nach Landkreis vorgehen, nicht nach Städten.</td>
+        <td>ljr-nds.de</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-b">PRIO 3</span></td>
+        <td><strong>Hamburg/Berlin</strong></td>
+        <td>~300 / ~400</td>
+        <td>Sehr urban, viele JuZes aber auch viele Angebote. Differenzierung wichtig: Content-Winkel stark betonen.</td>
+        <td>ljr-hamburg.de / jugend.berlin.de</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-b">PRIO 3</span></td>
+        <td><strong>Sachsen, Thüringen, etc.</strong></td>
+        <td>~300 je</td>
+        <td>Ostdeutschland hat weniger JuZes aber weniger Konkurrenz. Telefonakquise wirkt hier besser als Email.</td>
+        <td>ljr-sachsen.de</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info-box green" style="margin-top: 20px;">
+    <div class="ib-icon">🗺️</div>
+    <div class="ib-body">
+      <div class="ib-title">Deine Startstrategie für Monat 1</div>
+      <div class="ib-text">Beginne in deinem eigenen Bundesland oder deiner Heimatregion. Dort bist du präsent, kannst Bootcamps leicht absolvieren, und kennst die lokale Szene. Nimm die ersten 5 JuZes als "Pilotgruppe" — die werden zu deinen stärksten Referenzen für alle anderen.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--display); font-size: 16px; font-weight: 700; margin: 28px 0 14px;">Der 12-Monate-Fahrplan</h3>
+  <div class="tracker-section" style="border-radius: 12px; margin: 0;">
+    <div class="tracker-title" style="font-size: 16px; margin-bottom: 16px;">MRR-Wachstum über 12 Monate</div>
+    <div class="tracker-grid">
+      <div class="tracker-item">
+        <div class="ti-phase">Monat 1–2</div>
+        <div class="ti-juz">0–5 JuZes</div>
+        <div class="ti-rev">0–200 €/Mo</div>
+        <div class="ti-time">Setup, erste Bootcamps</div>
+      </div>
+      <div class="tracker-item">
+        <div class="ti-phase">Monat 3–4</div>
+        <div class="ti-juz">5–15 JuZes</div>
+        <div class="ti-rev">200–600 €/Mo</div>
+        <div class="ti-time">Erste Abos live</div>
+      </div>
+      <div class="tracker-item">
+        <div class="ti-phase">Monat 5–6</div>
+        <div class="ti-juz">15–30 JuZes</div>
+        <div class="ti-rev">600–1.200 €/Mo</div>
+        <div class="ti-time">System läuft, Reise möglich</div>
+      </div>
+      <div class="tracker-item">
+        <div class="ti-phase">Monat 7–9</div>
+        <div class="ti-juz">30–60 JuZes</div>
+        <div class="ti-rev">1.200–2.400 €/Mo</div>
+        <div class="ti-time">Skalierung, Empfehlungen</div>
+      </div>
+      <div class="tracker-item">
+        <div class="ti-phase">Monat 10–12</div>
+        <div class="ti-juz">60–100 JuZes</div>
+        <div class="ti-rev">2.400–4.000 €/Mo</div>
+        <div class="ti-time">Live-Show voll, Community stark</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box green" style="margin-top: 24px;">
+    <div class="ib-icon">🎯</div>
+    <div class="ib-body">
+      <div class="ib-title">Das wichtigste Mindset</div>
+      <div class="ib-text">Du baust keine Dienstleistung — du baust eine Community. Jedes JuZ ist ein Knotenpunkt. Je mehr JuZes mitmachen, desto wertvoller wird die Show für jedes einzelne JuZ. Das ist ein Netzwerkeffekt: Der 50. Teilnehmer erhöht den Wert für alle 49 anderen. Halte durch in den ersten 3 Monaten — danach zieht es sich selbst.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function calcRevenue() {
+  const juz = parseInt(document.getElementById('sl-juz').value);
+  const price = parseInt(document.getElementById('sl-price').value);
+  const costs = parseInt(document.getElementById('sl-costs').value);
+  const mrr = juz * price;
+  const net = mrr - costs;
+  const year = mrr * 12;
+  document.getElementById('out-juz').textContent = juz;
+  document.getElementById('out-price').textContent = price + ' €';
+  document.getElementById('out-costs').textContent = costs + ' €';
+  document.getElementById('out-mrr').textContent = mrr.toLocaleString('de-DE') + ' €';
+  document.getElementById('out-net').textContent = Math.max(0, net).toLocaleString('de-DE') + ' €';
+  document.getElementById('out-year').textContent = year.toLocaleString('de-DE') + ' €';
+}
+
+function toggleObj(header) {
+  const answer = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  document.querySelectorAll('.obj-header').forEach(h => {
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('show');
+  });
+  if (!isOpen) {
+    header.classList.add('open');
+    answer.classList.add('show');
+  }
+}
+
+function copyTemplate(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+    const btn = el.previousElementSibling;
+    if (btn && btn.classList.contains('copy-btn')) {
+      btn.textContent = '✓ Kopiert';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Kopieren';
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+  });
+}
+
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navItems.forEach(item => {
+    item.classList.remove('active');
+    if (item.getAttribute('href') === '#' + current) item.classList.add('active');
+  });
+});
+
+calcRevenue();
+</script>
+</body>
+</html>
